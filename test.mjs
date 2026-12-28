@@ -444,6 +444,37 @@ async function main(cleanups) {
       shouldError: true,
       rules: ["unicorn/require-spread-parentheses"],
     },
+    {
+      name: "no-adjacent-block-comments: adjacent block comments are an error (a rule added in unicorn 81)",
+      code: "/* first */\n/* second */\nexport const a = 1;",
+      shouldError: true,
+      rules: ["unicorn/no-adjacent-block-comments"],
+    },
+    {
+      name: "no-magic-escape-sequences: an inline numeric escape sequence is an error (a rule added in unicorn 81)",
+      code: "console.log('\\x1b[0m');",
+      shouldError: true,
+      rules: ["unicorn/no-magic-escape-sequences"],
+    },
+    {
+      name: "prefer-map-get: Map#has() followed by Map#get() is an error (a rule added in unicorn 81)",
+      code: "export function f(map: Map<string, number>, key: string) { if (map.has(key)) { const value = map.get(key); return [value]; } return []; }",
+      shouldError: true,
+      rules: ["unicorn/prefer-map-get"],
+    },
+    {
+      name: "prefer-named-character-references: a numeric character reference in JSX is an error (a rule added in unicorn 81)",
+      code: "export const a = <p>&#38;</p>;",
+      extension: "tsx",
+      shouldError: true,
+      rules: ["unicorn/prefer-named-character-references"],
+    },
+    {
+      name: "prefer-string-coercion: number.toString() is an error (a rule added in unicorn 81)",
+      code: "export const f = (value: number) => value.toString();",
+      shouldError: true,
+      rules: ["unicorn/prefer-string-coercion"],
+    },
   ];
 
   // Create temp files under src/ so they match the TypeScript config.
